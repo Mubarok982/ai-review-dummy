@@ -94,9 +94,7 @@ function renderOrders(orders) {
     const tr = document.createElement('tr');
     const remaining = order.amount_idr - order.refunded_idr;
     tr.appendChild(cell(`#${order.id}`));
-    const itemTd = document.createElement('td');
-    itemTd.innerHTML = `${order.item_name} (${order.username})`;
-    tr.appendChild(itemTd);
+    tr.appendChild(cell(`${order.item_name} (${order.username})`));
     tr.appendChild(cell(formatIdr(order.amount_idr)));
     tr.appendChild(cell(formatIdr(order.refunded_idr)));
 

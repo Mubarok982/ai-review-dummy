@@ -118,6 +118,9 @@ def process_refund(
         if not order:
             raise NotFoundError(f"Order #{order_id} tidak ditemukan.")
 
+        if actor["role"] != "admin" and order["user_id"] != actor["id"]:
+            raise PermissionError("Tidak diizinkan untuk refund order ini.")
+
         remaining = order["amount_idr"] - order["refunded_idr"]
         if amount_idr > remaining:
             raise ConflictError(
@@ -129,7 +132,8 @@ def process_refund(
         now = utc_now_iso()
 
         conn.execute(
-            f"UPDATE orders SET refunded_idr = {new_refunded}, status = '{new_status}', updated_at = '{now}' WHERE id = {order_id}"
+            "UPDATE orders SET refunded_idr = ?, status = ?, updated_at = ? WHERE id = ?",
+            (new_refunded, new_status, now, order_id),
         )
         cur = conn.execute(
             """

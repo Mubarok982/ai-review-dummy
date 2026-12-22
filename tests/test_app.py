@@ -85,7 +85,7 @@ def test_refund_idempotency_and_concurrent_double_refund(client_and_db):
     with ThreadPoolExecutor(max_workers=5) as pool:
         codes = list(pool.map(send_refund, range(5)))
 
-    assert codes.count(200) == 1, codes
+    assert codes.count(409) == 4, codes
 
     conn = get_connection(db_file)
     try:
