@@ -1,0 +1,6 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OpenHands temp artifacts
+.agents_tmp/
