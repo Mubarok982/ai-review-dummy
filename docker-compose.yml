@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    container_name: order-refund-sandbox
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - app_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  app_data:

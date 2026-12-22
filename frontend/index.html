@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order &amp; Refund Sandbox</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Order &amp; Refund Sandbox</h1>
+      <p class="subtitle">Project uji nyata untuk pipeline AI Code Review</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="user-badge" class="badge"></span>
+      <button id="logout-btn" type="button" class="btn-secondary" hidden>Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-banner" class="banner" hidden></div>
+
+    <section id="auth-panel" class="card narrow">
+      <h2>Masuk / Daftar</h2>
+      <p class="muted">User baru otomatis mendapat role <code>user</code>. Untuk role <code>admin</code>, isi <code>SEED_ADMIN_USERNAME</code> dan <code>SEED_ADMIN_PASSWORD</code> di <code>.env</code>.</p>
+      <form id="auth-form" class="stack">
+        <label>
+          Username
+          <input id="username-input" type="text" minlength="3" maxlength="50" required placeholder="mis. alice" />
+        </label>
+        <label>
+          Password
+          <input id="password-input" type="password" minlength="8" maxlength="128" required placeholder="minimal 8 karakter" />
+        </label>
+        <div class="row">
+          <button type="submit" data-mode="login">Login</button>
+          <button type="submit" data-mode="register" class="btn-secondary">Register</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="app-panel" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h2>Buat Order Baru</h2>
+          <div class="row">
+            <button id="refresh-btn" type="button" class="btn-secondary">Refresh</button>
+            <button id="reconcile-btn" type="button" class="btn-secondary" hidden>Rekonsiliasi Batch</button>
+          </div>
+        </div>
+        <form id="order-form" class="row wrap">
+          <input id="item-input" type="text" maxlength="120" required placeholder="Nama barang (mis. Kopi Susu)" />
+          <input id="amount-input" type="number" min="1" max="1000000000" step="1" required placeholder="Nominal IDR (mis. 50000)" />
+          <button type="submit">Buat Order</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Daftar Order</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Item (Pemilik)</th>
+                <th>Total</th>
+                <th>Sudah Refund</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Riwayat Refund (Idempotency Logs)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Nominal</th>
+                <th>Aktor</th>
+                <th>Idempotency Key</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="refunds-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
