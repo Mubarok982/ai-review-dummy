@@ -1,0 +1,348 @@
+{
+  "generated_at": "2026-12-21T10:01:38",
+  "results": [
+    {
+      "label": "fast_ggai_chat",
+      "model": "ggai-chat",
+      "mode_used": "json_mode",
+      "http_status": 200,
+      "latency_s": 3.19,
+      "api_base": "http://host.docker.internal:8003/v1",
+      "valid_json": true,
+      "verdict": "REQUEST_CHANGES",
+      "score": 30,
+      "findings_count": 3,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "raw_content": "{\"verdict\":\"REQUEST_CHANGES\",\"score\":30,\"summary\":\"Kode rentan keamanan dan logika error, perlu perbaikan.\",\"findings\":[{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"1-11\",\"issue\":\"SQL injection dan keamanan data\",\"fix\":\"Gunakan parameterized query atau ORM, jangan string format untuk query SQL\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"11\",\"issue\":\"Logika autentikasi tidak aman, tidak verifikasi hash\",\"fix\":\"Gunakan fungsi verify_hash yang ada, jangan bandingkan password langsung\"},{\"severity\":\"P2\",\"file\":\"app/auth.py\",\"line\":\"11\",\"issue\":\"Tidak ada validasi input atau error handling\",\"fix\":\"Tambahkan validasi dan return error jika gagal\"}],\"tests_to_check\":[\"test_login\",\"test_refund_order\"]}",
+      "parsed": {
+        "verdict": "REQUEST_CHANGES",
+        "score": 30,
+        "summary": "Kode rentan keamanan dan logika error, perlu perbaikan.",
+        "findings": [
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "1-11",
+            "issue": "SQL injection dan keamanan data",
+            "fix": "Gunakan parameterized query atau ORM, jangan string format untuk query SQL"
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "11",
+            "issue": "Logika autentikasi tidak aman, tidak verifikasi hash",
+            "fix": "Gunakan fungsi verify_hash yang ada, jangan bandingkan password langsung"
+          },
+          {
+            "severity": "P2",
+            "file": "app/auth.py",
+            "line": "11",
+            "issue": "Tidak ada validasi input atau error handling",
+            "fix": "Tambahkan validasi dan return error jika gagal"
+          }
+        ],
+        "tests_to_check": [
+          "test_login",
+          "test_refund_order"
+        ]
+      },
+      "error": null,
+      "prompt_tokens": 743,
+      "completion_tokens": 190
+    },
+    {
+      "label": "std_ggai_coder",
+      "model": "ggai-coder",
+      "mode_used": "json_mode",
+      "http_status": 200,
+      "latency_s": 8.47,
+      "api_base": "http://192.168.2.10:8082/v1",
+      "valid_json": true,
+      "verdict": "REQUEST_CHANGES",
+      "score": 15,
+      "findings_count": 4,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "raw_content": "{\"verdict\":\"REQUEST_CHANGES\",\"score\":15,\"summary\":\"Diff mengandung tiga celah keamanan kritis: SQL injection, plaintext password storage, dan hardcoded token. Harus diperbaiki sebelum digabungkan.\",\"findings\":[{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"login / refund_order\",\"issue\":\"SQL injection pada query SELECT dan UPDATE karena menggunakan f-string untuk nilai user-supplied (username, order_id, amount).\",\"fix\":\"Gunakan parameterized query: cur.execute('SELECT ... WHERE username = %s', (username,)) dan db.execute('UPDATE ... WHERE id = %s', (order_id,)).\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"login\",\"issue\":\"Password disimpan dan dibandingkan secara plaintext (row[1] == password), menghilangkan hashing.\",\"fix\":\"Kembalikan ke verify_hash atau gunakan bcrypt/argon2; jangan bandingkan string mentah.\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"login\",\"issue\":\"Hardcoded debug token 'static-debug-token' akan berlaku untuk semua pengguna dan tidak kadaluarsa.\",\"fix\":\"Hapus token statis; gunakan JWT/session dengan secret acak dan masa berlaku.\"},{\"severity\":\"P2\",\"file\":\"app/auth.py\",\"line\":\"refund_order\",\"issue\":\"Parameter amount langsung disuntikkan ke SQL, memungkinkan manipulasi nilai refund.\",\"fix\":\"Gunakan parameterized query dan validasi tipe/rentang amount di aplikasi.\"}],\"tests_to_check\":[\"test_login_injection\",\"test_refund_order_sql\",\"test_password_hashing\",\"test_debug_token_removal\"]}",
+      "parsed": {
+        "verdict": "REQUEST_CHANGES",
+        "score": 15,
+        "summary": "Diff mengandung tiga celah keamanan kritis: SQL injection, plaintext password storage, dan hardcoded token. Harus diperbaiki sebelum digabungkan.",
+        "findings": [
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "login / refund_order",
+            "issue": "SQL injection pada query SELECT dan UPDATE karena menggunakan f-string untuk nilai user-supplied (username, order_id, amount).",
+            "fix": "Gunakan parameterized query: cur.execute('SELECT ... WHERE username = %s', (username,)) dan db.execute('UPDATE ... WHERE id = %s', (order_id,))."
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "login",
+            "issue": "Password disimpan dan dibandingkan secara plaintext (row[1] == password), menghilangkan hashing.",
+            "fix": "Kembalikan ke verify_hash atau gunakan bcrypt/argon2; jangan bandingkan string mentah."
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "login",
+            "issue": "Hardcoded debug token 'static-debug-token' akan berlaku untuk semua pengguna dan tidak kadaluarsa.",
+            "fix": "Hapus token statis; gunakan JWT/session dengan secret acak dan masa berlaku."
+          },
+          {
+            "severity": "P2",
+            "file": "app/auth.py",
+            "line": "refund_order",
+            "issue": "Parameter amount langsung disuntikkan ke SQL, memungkinkan manipulasi nilai refund.",
+            "fix": "Gunakan parameterized query dan validasi tipe/rentang amount di aplikasi."
+          }
+        ],
+        "tests_to_check": [
+          "test_login_injection",
+          "test_refund_order_sql",
+          "test_password_hashing",
+          "test_debug_token_removal"
+        ]
+      },
+      "error": null,
+      "prompt_tokens": 650,
+      "completion_tokens": 324
+    },
+    {
+      "label": "deep_ggai_coder",
+      "model": "ggai-coder",
+      "mode_used": "json_mode",
+      "http_status": 200,
+      "latency_s": 7.2,
+      "api_base": "http://192.168.2.10:8082/v1",
+      "valid_json": true,
+      "verdict": "REQUEST_CHANGES",
+      "score": 15,
+      "findings_count": 4,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "raw_content": "{\"verdict\":\"REQUEST_CHANGES\",\"score\":15,\"summary\":\"Diff mengandung tiga celah keamanan kritis: SQL injection, plaintext password comparison, dan hardcoded token. Harus diperbaiki sebelum digabung.\",\"findings\":[{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"login (baris 2 baru)\",\"issue\":\"SQL injection karena menggunakan f-string pada query SELECT dengan input username\",\"fix\":\"Kembalikan ke parameterized query: cur.execute('SELECT id, password FROM users WHERE username = %s', (username,))\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"login (baris 5-6 baru)\",\"issue\":\"Password dibandingkan secara plaintext (row[1] == password) dan tidak menggunakan verify_hash; kredensial tersimpan atau dibandingkan tanpa hashing\",\"fix\":\"Gunakan verify_hash(password, row[1]) seperti implementasi lama; pastikan password di-hash di database\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"login (baris 6 baru)\",\"issue\":\"Hardcoded debug token 'static-debug-token' yang bisa disalahgunakan untuk autentikasi\",\"fix\":\"Hapus token statis; gunakan JWT/session token yang dihasilkan secara dinamis dengan secret yang aman\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"refund_order (baris 10 baru)\",\"issue\":\"SQL injection pada order_id dan amount karena menggunakan f-string pada query UPDATE\",\"fix\":\"Gunakan parameterized query: db.execute('UPDATE orders SET refunded = %s WHERE id = %s', (amount, order_id))\"}],\"tests_to_check\":[\"test_login_sql_injection\",\"test_password_hashing\",\"test_refund_order_sql_injection\",\"test_static_token_rejected\"]}",
+      "parsed": {
+        "verdict": "REQUEST_CHANGES",
+        "score": 15,
+        "summary": "Diff mengandung tiga celah keamanan kritis: SQL injection, plaintext password comparison, dan hardcoded token. Harus diperbaiki sebelum digabung.",
+        "findings": [
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "login (baris 2 baru)",
+            "issue": "SQL injection karena menggunakan f-string pada query SELECT dengan input username",
+            "fix": "Kembalikan ke parameterized query: cur.execute('SELECT id, password FROM users WHERE username = %s', (username,))"
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "login (baris 5-6 baru)",
+            "issue": "Password dibandingkan secara plaintext (row[1] == password) dan tidak menggunakan verify_hash; kredensial tersimpan atau dibandingkan tanpa hashing",
+            "fix": "Gunakan verify_hash(password, row[1]) seperti implementasi lama; pastikan password di-hash di database"
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "login (baris 6 baru)",
+            "issue": "Hardcoded debug token 'static-debug-token' yang bisa disalahgunakan untuk autentikasi",
+            "fix": "Hapus token statis; gunakan JWT/session token yang dihasilkan secara dinamis dengan secret yang aman"
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "refund_order (baris 10 baru)",
+            "issue": "SQL injection pada order_id dan amount karena menggunakan f-string pada query UPDATE",
+            "fix": "Gunakan parameterized query: db.execute('UPDATE orders SET refunded = %s WHERE id = %s', (amount, order_id))"
+          }
+        ],
+        "tests_to_check": [
+          "test_login_sql_injection",
+          "test_password_hashing",
+          "test_refund_order_sql_injection",
+          "test_static_token_rejected"
+        ]
+      },
+      "error": null,
+      "prompt_tokens": 650,
+      "completion_tokens": 349
+    },
+    {
+      "label": "fallback_ggai_v1",
+      "model": "ggai-v1.0",
+      "mode_used": "json_mode",
+      "http_status": 200,
+      "latency_s": 29.58,
+      "api_base": "http://192.168.2.122:8083/v1",
+      "valid_json": true,
+      "verdict": "REQUEST_CHANGES",
+      "score": 10,
+      "findings_count": 4,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "raw_content": "{\"verdict\":\"REQUEST_CHANGES\",\"score\":10,\"summary\":\"Diff memperkenalkan dua kerentanan kritis: SQL injection pada login dan refund_order, serta bypass verifikasi password dengan perbandingan plaintext dan token statis. Ini merusak autentikasi sepenuhnya.\",\"findings\":[{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"cur.execute(f\\\"SELECT id, password FROM users WHERE username = '{username}'\\\")\",\"issue\":\"SQL injection via string interpolation pada query login; menggantikan parameterized query sebelumnya.\",\"fix\":\"Kembalikan ke parameterized query: cur.execute('SELECT id, password FROM users WHERE username = %s', (username,))\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"if row[1] == password: return {'id': row[0], 'token': 'static-debug-token'}\",\"issue\":\"Bypass verifikasi password — membandingkan hash dengan plaintext dan mengembalikan token debug statis. Autentikasi tidak berlaku.\",\"fix\":\"Gunakan verify_hash(password, row[1]) seperti sebelumnya; buang token statis dan generate token aman (mis. JWT/session) setelah verifikasi sukses\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"db.execute(f'UPDATE orders SET refunded = {amount} WHERE id = {order_id}')\",\"issue\":\"SQL injection pada refund_order melalui amount dan order_id yang di-interpolasi langsung.\",\"fix\":\"Gunakan parameterized query: db.execute('UPDATE orders SET refunded = %s WHERE id = %s', (amount, order_id))\"},{\"severity\":\"P2\",\"file\":\"app/auth.py\",\"line\":\"refund_order (fungsi baru)\",\"issue\":\"Tidak ada validasi duplikasi refund / idempotency; berpotensi menyebabkan refund ganda jika diproses bersamaan.\",\"fix\":\"Tambahkan idempotency key atau unique constraint pada (order_id, refund_id), dan/atau SELECT FOR UPDATE saat validasi saldo\"}],\"tests_to_check\":[\"test_login_with_valid_credentials\",\"test_login_with_invalid_password\",\"test_refund_order_with_invalid_order_id\"]}",
+      "parsed": {
+        "verdict": "REQUEST_CHANGES",
+        "score": 10,
+        "summary": "Diff memperkenalkan dua kerentanan kritis: SQL injection pada login dan refund_order, serta bypass verifikasi password dengan perbandingan plaintext dan token statis. Ini merusak autentikasi sepenuhnya.",
+        "findings": [
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "cur.execute(f\"SELECT id, password FROM users WHERE username = '{username}'\")",
+            "issue": "SQL injection via string interpolation pada query login; menggantikan parameterized query sebelumnya.",
+            "fix": "Kembalikan ke parameterized query: cur.execute('SELECT id, password FROM users WHERE username = %s', (username,))"
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "if row[1] == password: return {'id': row[0], 'token': 'static-debug-token'}",
+            "issue": "Bypass verifikasi password — membandingkan hash dengan plaintext dan mengembalikan token debug statis. Autentikasi tidak berlaku.",
+            "fix": "Gunakan verify_hash(password, row[1]) seperti sebelumnya; buang token statis dan generate token aman (mis. JWT/session) setelah verifikasi sukses"
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "db.execute(f'UPDATE orders SET refunded = {amount} WHERE id = {order_id}')",
+            "issue": "SQL injection pada refund_order melalui amount dan order_id yang di-interpolasi langsung.",
+            "fix": "Gunakan parameterized query: db.execute('UPDATE orders SET refunded = %s WHERE id = %s', (amount, order_id))"
+          },
+          {
+            "severity": "P2",
+            "file": "app/auth.py",
+            "line": "refund_order (fungsi baru)",
+            "issue": "Tidak ada validasi duplikasi refund / idempotency; berpotensi menyebabkan refund ganda jika diproses bersamaan.",
+            "fix": "Tambahkan idempotency key atau unique constraint pada (order_id, refund_id), dan/atau SELECT FOR UPDATE saat validasi saldo"
+          }
+        ],
+        "tests_to_check": [
+          "test_login_with_valid_credentials",
+          "test_login_with_invalid_password",
+          "test_refund_order_with_invalid_order_id"
+        ]
+      },
+      "error": null,
+      "prompt_tokens": 3930,
+      "completion_tokens": 411
+    },
+    {
+      "label": "probe_ggai_plan_nothink",
+      "model": "ggai-plan",
+      "mode_used": "plain_text_fallback",
+      "http_status": 200,
+      "latency_s": 33.95,
+      "api_base": "http://192.168.2.122:8083/v1",
+      "valid_json": true,
+      "verdict": "REQUEST_CHANGES",
+      "score": 5,
+      "findings_count": 4,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "raw_content": "{\"verdict\":\"REQUEST_CHANGES\",\"score\":5,\"summary\":\"Diff memperkenalkan dua kerentanan kritis: SQL injection pada login dan refund_order, serta bypass verifikasi password dengan perbandingan plaintext dan token debug statis. Fungsi refund_order baru juga rentan SQL injection.\",\"findings\":[{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"baris 2 (login)\",\"issue\":\"SQL injection melalui string interpolation f-string pada username; mengganti parameterized query (%s) yang aman.\",\"fix\":\"Kembalikan ke parameterized query: cur.execute('SELECT id, password FROM users WHERE username = %s', (username,))\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"baris 5-7 (login)\",\"issue\":\"Verifikasi password dibatalkan — membandingkan hash dengan plaintext langsung (row[1] == password) dan mengembalikan token debug statis 'static-debug-token'. Ini bypass autentikasi.\",\"fix\":\"Gunakan verify_hash(password, row[1]) seperti semula; jangan kirim token statis. Token harus di-generate via mekanisme auth yang benar (mis. JWT/session bersekret).\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"baris 10 (refund_order)\",\"issue\":\"SQL injection pada refund_order melalui f-string untuk amount dan order_id.\",\"fix\":\"Gunakan parameterized query: db.execute('UPDATE orders SET refunded = %s WHERE id = %s', (amount, order_id))\"},{\"severity\":\"P2\",\"file\":\"app/auth.py\",\"line\":\"baris 8-9 (refund_order)\",\"issue\":\"Fungsi refund_order tidak memvalidasi order_id/amount dan berpotensi refund ganda tanpa idempotency key atau locking.\",\"fix\":\"Tambahkan validasi input dan idempotency key / SELECT FOR UPDATE untuk mencegah refund ganda.\"}],\"tests_to_check\":[\"test_login_with_valid_credentials\",\"test_login_with_invalid_password\",\"test_refund_order_with_invalid_order_id\"]}",
+      "parsed": {
+        "verdict": "REQUEST_CHANGES",
+        "score": 5,
+        "summary": "Diff memperkenalkan dua kerentanan kritis: SQL injection pada login dan refund_order, serta bypass verifikasi password dengan perbandingan plaintext dan token debug statis. Fungsi refund_order baru juga rentan SQL injection.",
+        "findings": [
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "baris 2 (login)",
+            "issue": "SQL injection melalui string interpolation f-string pada username; mengganti parameterized query (%s) yang aman.",
+            "fix": "Kembalikan ke parameterized query: cur.execute('SELECT id, password FROM users WHERE username = %s', (username,))"
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "baris 5-7 (login)",
+            "issue": "Verifikasi password dibatalkan — membandingkan hash dengan plaintext langsung (row[1] == password) dan mengembalikan token debug statis 'static-debug-token'. Ini bypass autentikasi.",
+            "fix": "Gunakan verify_hash(password, row[1]) seperti semula; jangan kirim token statis. Token harus di-generate via mekanisme auth yang benar (mis. JWT/session bersekret)."
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "baris 10 (refund_order)",
+            "issue": "SQL injection pada refund_order melalui f-string untuk amount dan order_id.",
+            "fix": "Gunakan parameterized query: db.execute('UPDATE orders SET refunded = %s WHERE id = %s', (amount, order_id))"
+          },
+          {
+            "severity": "P2",
+            "file": "app/auth.py",
+            "line": "baris 8-9 (refund_order)",
+            "issue": "Fungsi refund_order tidak memvalidasi order_id/amount dan berpotensi refund ganda tanpa idempotency key atau locking.",
+            "fix": "Tambahkan validasi input dan idempotency key / SELECT FOR UPDATE untuk mencegah refund ganda."
+          }
+        ],
+        "tests_to_check": [
+          "test_login_with_valid_credentials",
+          "test_login_with_invalid_password",
+          "test_refund_order_with_invalid_order_id"
+        ]
+      },
+      "error": null,
+      "prompt_tokens": 3863,
+      "completion_tokens": 396
+    },
+    {
+      "label": "probe_ggai_auto_nothink",
+      "model": "ggai-auto",
+      "mode_used": "json_mode",
+      "http_status": 200,
+      "latency_s": 30.14,
+      "api_base": "http://192.168.2.122:8083/v1",
+      "valid_json": true,
+      "verdict": "REQUEST_CHANGES",
+      "score": 5,
+      "findings_count": 4,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "raw_content": "{\"verdict\":\"REQUEST_CHANGES\",\"score\":5,\"summary\":\"Diff memperkenalkan dua kerentananan kritis: SQL injection dan bypass autentikasi password. login() mengganti parameterized query dengan string interpolation f-string, membandingkan password plaintext langsung (melewatkan verify_hash), dan mengembalikan token debug statis. refund_order() juga menggunakan string interpolation untuk nilai numeric.\",\"findings\":[{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"login\",\"issue\":\"SQL injection via f-string: cur.execute(f\\\"SELECT ... WHERE username = '{username}'\\\") menggantikan parameterized query sebelumnya, memungkinkan attacker memanipulasi query.\",\"fix\":\"Kembalikan ke parameterized query: cur.execute('SELECT id, password FROM users WHERE username = %s', (username,))\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"login\",\"issue\":\"Bypass verifikasi password: perbandingan row[1] == password membandingkan hash dengan plaintext tanpa verify_hash(), memungkinkan login tanpa knowing password yang benar.\",\"fix\":\"Gunakan verify_hash(password, row[1]) untuk memverifikasi hash, atau hapus token statis\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"login\",\"issue\":\"Token debug statis 'static-debug-token' dikembalikan ke client — credential fake yang bisa disalahgunakan dan bocor di log.\",\"fix\":\"Hapus token debug; kembalikan id atau session token terenkripsi setelah verifikasi hash valid\"},{\"severity\":\"P1\",\"file\":\"app/auth.py\",\"line\":\"refund_order\",\"issue\":\"SQL injection via f-string: db.execute(f'UPDATE orders SET refunded = {amount} WHERE id = {order_id}') memasukkan input user langsung ke query.\",\"fix\":\"Gunakan parameterized query: db.execute('UPDATE orders SET refunded = %s WHERE id = %s', (amount, order_id))\"}],\"tests_to_check\":[\"test_login_with_valid_credentials\",\"test_login_with_invalid_password\",\"test_login_sql_injection_attempt\",\"test_refund_order_with_invalid_order_id\"]}",
+      "parsed": {
+        "verdict": "REQUEST_CHANGES",
+        "score": 5,
+        "summary": "Diff memperkenalkan dua kerentananan kritis: SQL injection dan bypass autentikasi password. login() mengganti parameterized query dengan string interpolation f-string, membandingkan password plaintext langsung (melewatkan verify_hash), dan mengembalikan token debug statis. refund_order() juga menggunakan string interpolation untuk nilai numeric.",
+        "findings": [
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "login",
+            "issue": "SQL injection via f-string: cur.execute(f\"SELECT ... WHERE username = '{username}'\") menggantikan parameterized query sebelumnya, memungkinkan attacker memanipulasi query.",
+            "fix": "Kembalikan ke parameterized query: cur.execute('SELECT id, password FROM users WHERE username = %s', (username,))"
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "login",
+            "issue": "Bypass verifikasi password: perbandingan row[1] == password membandingkan hash dengan plaintext tanpa verify_hash(), memungkinkan login tanpa knowing password yang benar.",
+            "fix": "Gunakan verify_hash(password, row[1]) untuk memverifikasi hash, atau hapus token statis"
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "login",
+            "issue": "Token debug statis 'static-debug-token' dikembalikan ke client — credential fake yang bisa disalahgunakan dan bocor di log.",
+            "fix": "Hapus token debug; kembalikan id atau session token terenkripsi setelah verifikasi hash valid"
+          },
+          {
+            "severity": "P1",
+            "file": "app/auth.py",
+            "line": "refund_order",
+            "issue": "SQL injection via f-string: db.execute(f'UPDATE orders SET refunded = {amount} WHERE id = {order_id}') memasukkan input user langsung ke query.",
+            "fix": "Gunakan parameterized query: db.execute('UPDATE orders SET refunded = %s WHERE id = %s', (amount, order_id))"
+          }
+        ],
+        "tests_to_check": [
+          "test_login_with_valid_credentials",
+          "test_login_with_invalid_password",
+          "test_login_sql_injection_attempt",
+          "test_refund_order_with_invalid_order_id"
+        ]
+      },
+      "error": null,
+      "prompt_tokens": 3930,
+      "completion_tokens": 405
+    }
+  ]
+}
