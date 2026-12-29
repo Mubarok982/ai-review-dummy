@@ -148,11 +148,9 @@ Ringkas: Perubahan ringan dan konsisten: label tombol, respons API, dan catatan 
 ---
 
 
-## 5. Peran OpenHands di Pipeline (`Worker OpenHands 24GB VRAM`)
+## 5. OpenHands 
 
-![Konfigurasi OpenHands Node](images/05-openhands-config.png) *Placeholder: screenshot node `Worker OpenHands 24GB VRAM` di n8n (parameter URL, JSON body, timeout, retry).*
-
-![Dashboard OpenHands](images/05b-openhands-dashboard.png) *Placeholder: screenshot tampilan utama / dashboard OpenHands.*
+![Konfigurasi OpenHands Node](image/node%20openhands.png) 
 
 * **Posisi di workflow:** dipakai pada tier **`deep`** (dipicu jika diff `> 2000` baris, ada label `ai-fix` / `bug-kompleks` / `deep-review`, atau rute `issue_ai_fix`).
 * **Mode kerja:** READ-ONLY untuk analisis akar masalah lintas file, deteksi regresi/keamanan, saran patch singkat (`suggested_code`), dan rencana test case.
